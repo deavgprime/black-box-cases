@@ -18,7 +18,7 @@ Needs Go 1.26 or newer.
 
 ```bash
 go run .      # line counts for every case
-go run . -v   # also print up to five of the lines flightrec wrote
+go run . -v   # also print up to six of the lines flightrec wrote, without healthy completion lines
 ```
 
 It takes a few seconds and makes no calls outside your machine once the module is downloaded.

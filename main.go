@@ -334,7 +334,7 @@ func (l *limiter) Handle(ctx context.Context, r slog.Record) error {
 }
 
 func main() {
-	show := flag.Bool("v", false, "print up to five of the lines flightrec wrote, without completion lines")
+	show := flag.Bool("v", false, "print up to six of the lines flightrec wrote, without the completion lines of healthy requests")
 	flag.Parse()
 	cases := []struct {
 		name string
@@ -370,7 +370,8 @@ func main() {
 				if e.failed[id] && v["level"] == "DEBUG" {
 					kept++
 				}
-				if v["msg"] != "request completed" && len(printed) < 5 {
+				status, _ := v["status"].(float64)
+				if (v["msg"] != "request completed" || status >= 400) && len(printed) < 6 {
 					delete(v, "time")
 					delete(v, "flightrec.trace_id")
 					b, _ := json.Marshal(v)
