@@ -38,3 +38,7 @@ It takes a few seconds and makes no calls outside your machine once the module i
 Case 5 is there because flightrec doesn't help with it: it never holds back an error, so a flood needs a rate limiter.
 
 Change a failure or remove a debug line in [`main.go`](main.go) and see what survives.
+
+## License
+
+[Apache 2.0](LICENSE)
